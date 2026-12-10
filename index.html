@@ -107,7 +107,7 @@ h2{font-size:22px;margin:0 0 8px;letter-spacing:-.015em}
 .md-body pre code{color:var(--fg)}
 .md-body h2{margin:32px 0 10px;font-size:21px}
 .md-body h3{margin:26px 0 8px;font-size:18px}
-.md-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;display:block;overflow-x:auto}
+.md-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
 .md-body th,.md-body td{border:1px solid var(--bd);padding:8px 12px;text-align:left}
 .md-body th{background:var(--surface)}
 
@@ -160,7 +160,92 @@ footer{max-width:1120px;margin:0 auto;padding:24px;border-top:1px solid var(--bd
     <section id="samples">
       <h2 data-i="s1">Writing Samples</h2>
       <p class="sec-desc" data-i="s1d">Sanitized technical guides and reference architectures illustrating information structure, API clarity, and Docs-as-Code standards.</p>
-      <div class="sample-list" id="dynamic-samples"></div>
+      <div class="sample-list" id="dynamic-samples">
+        <a class="sample-card" href="#doc/order-care-product-overview">
+          <div>
+            <h3>Enterprise Order Care (EOC) — Product Overview</h3>
+            <p>Architectural and functional overview of a cloud-native, catalog-driven Order Management System aligned with TM Forum Open APIs.</p>
+            <div class="pill-row">
+              <span class="pill">Architecture</span>
+              <span class="pill">OSS/BSS</span>
+              <span class="pill">TM Forum APIs</span>
+              <span class="pill">Cloud-Native</span>
+            </div>
+          </div>
+          <span class="arrow mono">→</span>
+        </a>
+
+        <a class="sample-card" href="#doc/order-care-rest-api">
+          <div>
+            <h3>Enterprise Order Care (EOC) — Customer Order Management REST API</h3>
+            <p>REST API reference covering idempotent order submission, sparse fieldsets, in-flight order amendments (PATCH), cancellations, and PoNR error handling.</p>
+            <div class="pill-row">
+              <span class="pill">REST API</span>
+              <span class="pill">TMF622</span>
+              <span class="pill">Idempotency</span>
+              <span class="pill">JSON</span>
+              <span class="pill">OSS/BSS</span>
+            </div>
+          </div>
+          <span class="arrow mono">→</span>
+        </a>
+
+        <a class="sample-card" href="#doc/catalog-manager-product-overview">
+          <div>
+            <h3>Enterprise Catalog Manager (ECM) — Product Overview</h3>
+            <p>Architectural overview of a centralized Product and Service Catalog platform decoupling commercial offerings from technical CFS/RFS blueprints.</p>
+            <div class="pill-row">
+              <span class="pill">Architecture</span>
+              <span class="pill">Product Catalog</span>
+              <span class="pill">SID / TM Forum</span>
+              <span class="pill">OSS/BSS</span>
+            </div>
+          </div>
+          <span class="arrow mono">→</span>
+        </a>
+
+        <a class="sample-card" href="#doc/catalog-management-rest-api">
+          <div>
+            <h3>Enterprise Catalog Manager — Catalog Management REST API</h3>
+            <p>REST API reference covering authentication, content negotiation, query parameters, Product Offering/Specification schemas, and error handling.</p>
+            <div class="pill-row">
+              <span class="pill">REST API</span>
+              <span class="pill">JSON</span>
+              <span class="pill">TMF620</span>
+              <span class="pill">OSS/BSS</span>
+              <span class="pill">Docs-as-Code</span>
+            </div>
+          </div>
+          <span class="arrow mono">→</span>
+        </a>
+
+        <a class="sample-card" href="#doc/order-decomposition-integration-guide">
+          <div>
+            <h3>Catalog-Driven Order Decomposition &amp; Fulfillment Integration Guide</h3>
+            <p>Developer and operations guide detailing commercial-to-technical CFS/RFS decomposition, idempotent order submission, webhooks, and fallout recovery.</p>
+            <div class="pill-row">
+              <span class="pill">Integration Guide</span>
+              <span class="pill">Webhooks</span>
+              <span class="pill">CFS/RFS</span>
+              <span class="pill">Troubleshooting</span>
+            </div>
+          </div>
+          <span class="arrow mono">→</span>
+        </a>
+
+        <a class="sample-card" href="https://github.com/mmestevestw" target="_blank" rel="noopener">
+          <div>
+            <h3 data-i="p3t">Public Markdown &amp; OpenAPI Repositories</h3>
+            <p data-i="p3d">Inspect repository structures, modular Markdown files, and version-controlled documentation workflows on GitHub.</p>
+            <div class="pill-row">
+              <span class="pill">Git CLI</span>
+              <span class="pill">Markdown</span>
+              <span class="pill">DITA XML</span>
+            </div>
+          </div>
+          <span class="arrow mono">↗</span>
+        </a>
+      </div>
     </section>
 
     <section id="capabilities">
@@ -271,4 +356,229 @@ const I18N = {
     x1t:"Senior & Mid-Level Technical Writer (OSS/BSS)",x1d:"Authored architecture guides, API documentation, and operational manuals for large-scale telecom Operations and Business Support Systems in Agile squads.",
     x2t:"Technical Writer — Payment Orchestration",x2d:"Built the technical documentation function from the ground up, delivering developer integration guides, internal playbooks, and API workflows.",
     x3t:"Telecom Engineering & Documentation Background",x3d:"Hands-on experience across carrier network operations, QA validation, and technical documentation in enterprise environments.",
-    x4t:"Education & Certifications",x4d:"B.Sc. in Telecommunications Engineering (UFF) with 1-year academic exchange
+    x4t:"Education & Certifications",x4d:"B.Sc. in Telecommunications Engineering (UFF) with 1-year academic exchange in EE/CS at Idaho State University (USA); MBA in Technology Business Management (Inatel); C1 Advanced English (ECCE).",
+    s4:"Contact",ct:"Open to Senior Technical Writer, API Documentation Specialist, and Information Architecture roles.",em:"Send an Email",
+    bk:"← Back to overview"
+  },
+  pt: {
+    n0:"Visão Geral",n1:"Amostras Técnicas",n2:"Competências e Stack",n3:"Experiência e Formação",n4:"Contato",toc:"Nesta página",
+    avail:"Disponível para Vagas Remotas Globais e Híbridas (UTC-3)",
+    h1:"Senior Technical Writer & Engenheiro de Telecomunicações",
+    lead:"Tradução de plataformas OSS/BSS complexas, APIs de orquestração de pagamentos e arquiteturas de rede em documentação estruturada para desenvolvedores com fluxos Docs-as-Code.",
+    b1:"Ler Amostras de Documentação",
+    sp1:"Domínios",sp2:"Stack de Escrita",sp3:"Base Técnica",sp4:"Idiomas",
+    s1:"Amostras Técnicas",s1d:"Guias técnicos sanitizados e arquiteturas de referência demonstrando organização da informação, clareza em APIs e padrões Docs-as-Code.",
+    p3t:"Repositórios Públicos em Markdown e OpenAPI",p3d:"Explore estruturas de repositório, arquivos Markdown modulares e fluxos de documentação versionados no GitHub.",
+    s2:"Competências e Ferramentas",s2d:"Gestão completa do ciclo de vida da documentação junto a squads de produto, QA e engenharia de software.",
+    c1t:"APIs e Portais para Desenvolvedores",c1d:"Especificações OpenAPI/Swagger, coleções Postman, validação de payloads JSON, fluxos de autenticação e referências de webhooks.",
+    c2t:"Docs-as-Code e Migração de Legado",c2d:"Conversão de especificações monolíticas em Word e PDF para tópicos modulares em Markdown e DITA XML gerenciados via pull requests no Git.",
+    c3t:"Engenharia de Telecom e Redes",c3d:"Manuais de arquitetura de sistemas, fluxos de provisionamento de rede, guias de troubleshooting de KPIs e release notes ágeis.",
+    c4t:"Governança Documental",c4d:"Estruturação de processos de documentação do zero, criação de guias de estilo, glossários terminológicos e ciclos de revisão.",
+    s3:"Experiência e Formação",
+    x1t:"Senior & Mid-Level Technical Writer (OSS/BSS)",x1d:"Produção de guias de arquitetura, documentação de APIs e manuais operacionais para sistemas OSS/BSS de telecomunicações em squads ágeis.",
+    x2t:"Technical Writer — Orquestração de Pagamentos",x2d:"Estruturação da área de documentação técnica do zero, entregando guias de integração para desenvolvedores, playbooks internos e fluxos de API.",
+    x3t:"Base em Engenharia de Telecom e Documentação",x3d:"Experiência prática em operações de redes de operadoras, validação de QA e documentação técnica em ambientes corporativos.",
+    x4t:"Formação Acadêmica e Certificações",x4d:"Graduação em Engenharia de Telecomunicações (UFF) com intercâmbio de 1 ano em Eng. Elétrica/Computação na Idaho State University (EUA); MBA em Gestão de Negócios Tecnológicos (Inatel); Inglês Avançado C1 (ECCE).",
+    s4:"Contato",ct:"Disponível para posições de Senior Technical Writer, Especialista em Documentação de APIs e Arquitetura da Informação.",em:"Enviar E-mail",
+    bk:"← Voltar à visão geral"
+  }
+};
+
+const DEFAULT_SAMPLES = [
+  {
+    slug: "order-care-product-overview",
+    file: "samples/order-care-product-overview.md",
+    tags: ["Architecture", "OSS/BSS", "TM Forum APIs", "Cloud-Native"],
+    en: {
+      title: "Enterprise Order Care (EOC) — Product Overview",
+      description: "Architectural and functional overview of a cloud-native, catalog-driven Order Management System aligned with TM Forum Open APIs."
+    },
+    pt: {
+      title: "Enterprise Order Care (EOC) — Visão Geral do Produto",
+      description: "Visão arquitetural e funcional de um sistema de gerenciamento de pedidos (OMS) cloud-native orientado a catálogo (TM Forum Open APIs)."
+    }
+  },
+  {
+    slug: "order-care-rest-api",
+    file: "samples/order-care-rest-api.md",
+    tags: ["REST API", "TMF622", "Idempotency", "JSON", "OSS/BSS"],
+    en: {
+      title: "Enterprise Order Care (EOC) — Customer Order Management REST API",
+      description: "REST API reference covering idempotent order submission, sparse fieldsets, in-flight order amendments (PATCH), cancellations, and PoNR error handling."
+    },
+    pt: {
+      title: "Enterprise Order Care (EOC) — API REST de Gestão de Pedidos",
+      description: "Referência de API REST cobrindo submissão idempotente de pedidos, filtros, alterações em voo (PATCH), cancelamentos e tratamento de erros de Point of No Return."
+    }
+  },
+  {
+    slug: "catalog-manager-product-overview",
+    file: "samples/catalog-manager-product-overview.md",
+    tags: ["Architecture", "Product Catalog", "SID / TM Forum", "OSS/BSS"],
+    en: {
+      title: "Enterprise Catalog Manager (ECM) — Product Overview",
+      description: "Architectural overview of a centralized Product and Service Catalog platform decoupling commercial offerings from technical CFS/RFS blueprints."
+    },
+    pt: {
+      title: "Enterprise Catalog Manager (ECM) — Visão Geral do Produto",
+      description: "Visão arquitetural de uma plataforma centralizada de catálogo de produtos e serviços que desacopla ofertas comerciais de modelos técnicos CFS/RFS."
+    }
+  },
+  {
+    slug: "catalog-management-rest-api",
+    file: "samples/catalog-management-rest-api.md",
+    tags: ["REST API", "JSON", "TMF620", "OSS/BSS", "Docs-as-Code"],
+    en: {
+      title: "Enterprise Catalog Manager — Catalog Management REST API",
+      description: "REST API reference covering authentication, content negotiation, query parameters, Product Offering/Specification schemas, and error handling."
+    },
+    pt: {
+      title: "Enterprise Catalog Manager — API REST de Gestão de Catálogo",
+      description: "Referência de API REST cobrindo autenticação, negociação de conteúdo, parâmetros de consulta, schemas de ofertas/especificações e tratamento de erros."
+    }
+  },
+  {
+    slug: "order-decomposition-integration-guide",
+    file: "samples/order-decomposition-integration-guide.md",
+    tags: ["Integration Guide", "Webhooks", "CFS/RFS", "Troubleshooting"],
+    en: {
+      title: "Catalog-Driven Order Decomposition & Fulfillment Integration Guide",
+      description: "Developer and operations guide detailing commercial-to-technical CFS/RFS decomposition, idempotent order submission, webhooks, and fallout recovery."
+    },
+    pt: {
+      title: "Guia de Integração — Decomposição de Pedidos e Fulfillment Orientados a Catálogo",
+      description: "Guia técnico detalhando decomposição comercial para técnica (CFS/RFS), submissão idempotente de pedidos, webhooks e recuperação de falhas (fallout)."
+    }
+  }
+];
+
+const root = document.documentElement;
+let currentLang = "en";
+let manifest = DEFAULT_SAMPLES;
+
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+};
+
+function renderSampleCards() {
+  const container = document.getElementById("dynamic-samples");
+  if (!container || !Array.isArray(manifest) || manifest.length === 0) return;
+  const dict = I18N[currentLang] || I18N.en;
+
+  const cardsHtml = manifest.map(item => {
+    const meta = item[currentLang] || item.en;
+    const pills = (item.tags || []).map(t => `<span class="pill">${t}</span>`).join("");
+    return `
+      <a class="sample-card" href="#doc/${item.slug}">
+        <div>
+          <h3>${meta.title}</h3>
+          <p>${meta.description}</p>
+          <div class="pill-row">${pills}</div>
+        </div>
+        <span class="arrow mono">→</span>
+      </a>`;
+  }).join("");
+
+  const githubCard = `
+    <a class="sample-card" href="https://github.com/mmestevestw" target="_blank" rel="noopener">
+      <div>
+        <h3>${dict.p3t}</h3>
+        <p>${dict.p3d}</p>
+        <div class="pill-row"><span class="pill">Git CLI</span><span class="pill">Markdown</span><span class="pill">DITA XML</span></div>
+      </div>
+      <span class="arrow mono">↗</span>
+    </a>`;
+
+  container.innerHTML = cardsHtml + githubCard;
+}
+
+function applyLang(lang) {
+  currentLang = lang;
+  const dict = I18N[lang] || I18N.en;
+  root.lang = lang === "pt" ? "pt-BR" : "en";
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const val = dict[el.dataset.i];
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll("[data-l]").forEach(btn => {
+    btn.setAttribute("aria-pressed", btn.dataset.l === lang);
+  });
+  store.set("lang", lang);
+  renderSampleCards();
+  if (location.hash.startsWith("#doc/")) syncView();
+}
+
+document.querySelectorAll("[data-l]").forEach(btn => {
+  btn.addEventListener("click", () => applyLang(btn.dataset.l));
+});
+
+document.getElementById("th").addEventListener("click", () => {
+  const dark = root.getAttribute("data-theme") === "dark" ||
+    (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const next = dark ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  store.set("theme", next);
+});
+
+const savedTheme = store.get("theme");
+if (savedTheme === "light" || savedTheme === "dark") root.setAttribute("data-theme", savedTheme);
+
+async function syncView() {
+  const hash = location.hash;
+  const home = document.getElementById("portal-home");
+  const reader = document.getElementById("doc-reader");
+
+  if (hash.startsWith("#doc/")) {
+    const slug = hash.replace("#doc/", "");
+    const entry = manifest.find(m => m.slug === slug);
+    const filePath = entry
+      ? (currentLang === "pt" && entry.file_pt ? entry.file_pt : entry.file)
+      : `samples/${slug}.md`;
+    home.hidden = true;
+    reader.hidden = false;
+    document.getElementById("doc-path").textContent = filePath;
+    document.getElementById("doc-content").innerHTML = "<p>Loading documentation...</p>";
+    window.scrollTo(0, 0);
+    try {
+      const res = await fetch(filePath);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const mdText = await res.text();
+      document.getElementById("doc-content").innerHTML =
+        typeof marked !== "undefined" ? marked.parse(mdText) : `<pre>${mdText}</pre>`;
+    } catch (err) {
+      document.getElementById("doc-content").innerHTML =
+        `<p>Could not load <code>${filePath}</code>. Make sure the file exists in your repository.</p>`;
+    }
+  } else {
+    reader.hidden = true;
+    home.hidden = false;
+    if (hash.length > 1) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+}
+
+async function init() {
+  try {
+    const res = await fetch("samples/manifest.json");
+    if (res.ok) {
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : data.samples;
+      if (Array.isArray(list) && list.length >= DEFAULT_SAMPLES.length) {
+        manifest = list;
+      }
+    }
+  } catch (e) {}
+  applyLang(store.get("lang") || "en");
+  window.addEventListener("hashchange", syncView);
+  syncView();
+}
+
+init();
+</script>
+</body>
+</html>
