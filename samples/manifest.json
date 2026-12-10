@@ -11,5 +11,31 @@
       "title": "Enterprise Order Care (EOC) — Visão Geral do Produto",
       "description": "Visão arquitetural e funcional de um sistema de gerenciamento de pedidos (OMS) cloud-native orientado a catálogo (TM Forum Open APIs)."
     }
+  },
+  {
+    "slug": "catalog-management-rest-api",
+    "file": "samples/catalog-management-rest-api.md",
+    "tags": ["REST API", "JSON", "TMF620", "OSS/BSS", "Docs-as-Code"],
+    "en": {
+      "title": "Enterprise Catalog Manager — Catalog Management REST API",
+      "description": "REST API reference covering authentication, content negotiation, query parameters, Product Offering/Specification schemas, and error handling."
+    },
+    "pt": {
+      "title": "Enterprise Catalog Manager — API REST de Gestão de Catálogo",
+      "description": "Referência de API REST cobrindo autenticação, negociação de conteúdo, parâmetros de consulta, schemas de ofertas/especificações e tratamento de erros."
+    }
+  },
+  {
+    "slug": "order-decomposition-integration-guide",
+    "file": "samples/order-decomposition-integration-guide.md",
+    "tags": ["Integration Guide", "Webhooks", "CFS/RFS", "Troubleshooting"],
+    "en": {
+      "title": "Catalog-Driven Order Decomposition & Fulfillment Integration Guide",
+      "description": "Developer and operations guide detailing commercial-to-technical CFS/RFS decomposition, idempotent order submission, webhooks, and fallout recovery."
+    },
+    "pt": {
+      "title": "Guia de Integração — Decomposição de Pedidos e Fulfillment Orientados a Catálogo",
+      "description": "Guia técnico detalhando decomposição comercial para técnica (CFS/RFS), submissão idempotente de pedidos, webhooks e recuperação de falhas (fallout)."
+    }
   }
 ]
