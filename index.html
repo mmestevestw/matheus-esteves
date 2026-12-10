@@ -5,6 +5,7 @@
 <title>Matheus Marques Esteves — Senior Technical Writer</title>
 <meta name="description" content="Senior Technical Writer & Telecommunications Engineer specializing in OSS/BSS systems, Payment Orchestration APIs, and Docs-as-Code.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <style>
 :root{
   --bg:#ffffff;--surface:#f8fafc;--fg:#0f172a;--mut:#475569;--bd:#e2e8f0;
@@ -87,7 +88,7 @@ h2{font-size:22px;margin:0 0 8px;letter-spacing:-.015em}
 .box h3{margin:0 0 6px;font-size:15.5px}
 .box p{margin:0;color:var(--mut);font-size:14px}
 
-/* Experience Table-like List */
+/* Experience List */
 .exp-row{padding:16px 0;border-bottom:1px solid var(--bd)}
 .exp-row:last-child{border-bottom:0}
 .exp-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px}
@@ -95,14 +96,20 @@ h2{font-size:22px;margin:0 0 8px;letter-spacing:-.015em}
 .exp-company{color:var(--ac);font-size:13.5px;font-weight:600}
 .exp-row p{margin:0;color:var(--mut);font-size:14px}
 
-/* Document Reader View */
+/* Dynamic Markdown Reader View */
 [hidden]{display:none!important}
 .reader{max-width:780px;margin:0 auto;padding:36px 24px 72px}
 .back-link{display:inline-block;color:var(--ac);text-decoration:none;font-weight:600;font-size:14px;margin-bottom:20px}
-.callout{background:var(--ac-soft);border-left:3px solid var(--ac);padding:12px 16px;border-radius:6px;font-size:14px;margin:18px 0}
-pre{background:var(--code-bg);border:1px solid var(--bd);border-radius:10px;padding:16px;font-size:13px;line-height:1.6;overflow-x:auto}
-code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;color:var(--ac)}
-.reader h3{margin:28px 0 8px;font-size:18px}
+.md-body blockquote{background:var(--ac-soft);border-left:3px solid var(--ac);padding:12px 16px;border-radius:6px;font-size:14px;margin:18px 0}
+.md-body blockquote p{margin:0}
+.md-body pre{background:var(--code-bg);border:1px solid var(--bd);border-radius:10px;padding:16px;font-size:13px;line-height:1.6;overflow-x:auto}
+.md-body code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;color:var(--ac)}
+.md-body pre code{color:var(--fg)}
+.md-body h2{margin:32px 0 10px;font-size:21px}
+.md-body h3{margin:26px 0 8px;font-size:18px}
+.md-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.md-body th,.md-body td{border:1px solid var(--bd);padding:8px 12px;text-align:left}
+.md-body th{background:var(--surface)}
 
 footer{max-width:1120px;margin:0 auto;padding:24px;border-top:1px solid var(--bd);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </style>
@@ -153,32 +160,7 @@ footer{max-width:1120px;margin:0 auto;padding:24px;border-top:1px solid var(--bd
     <section id="samples">
       <h2 data-i="s1">Writing Samples</h2>
       <p class="sec-desc" data-i="s1d">Sanitized technical guides and reference architectures illustrating information structure, API clarity, and Docs-as-Code standards.</p>
-      <div class="sample-list">
-        <a class="sample-card" href="#sample-payments">
-          <div>
-            <h3 data-i="p1t">Payment Orchestration REST API — Integration Guide</h3>
-            <p data-i="p1d">Quickstart covering Bearer authentication, UUID idempotency keys, multi-acquirer routing payloads, and deterministic HTTP error handling.</p>
-            <div class="pill-row"><span class="pill">OpenAPI 3.0</span><span class="pill">REST / JSON</span><span class="pill">Fintech</span></div>
-          </div>
-          <span class="arrow mono">→</span>
-        </a>
-        <a class="sample-card" href="#sample-oss">
-          <div>
-            <h3 data-i="p2t">OSS Service Provisioning &amp; Fault Triage Runbook</h3>
-            <p data-i="p2d">Topic-based operational documentation refactored from legacy PDF manuals into single-source Markdown for NOC and QA teams.</p>
-            <div class="pill-row"><span class="pill">OSS/BSS</span><span class="pill">Docs-as-Code</span><span class="pill">PTN / MPLS</span></div>
-          </div>
-          <span class="arrow mono">→</span>
-        </a>
-        <a class="sample-card" href="https://github.com/mmestevestw" target="_blank" rel="noopener">
-          <div>
-            <h3 data-i="p3t">Public Markdown &amp; OpenAPI Repositories</h3>
-            <p data-i="p3d">Inspect repository structures, modular Markdown files, and version-controlled documentation workflows on GitHub.</p>
-            <div class="pill-row"><span class="pill">Git CLI</span><span class="pill">Markdown</span><span class="pill">DITA XML</span></div>
-          </div>
-          <span class="arrow mono">↗</span>
-        </a>
-      </div>
+      <div class="sample-list" id="dynamic-samples"></div>
     </section>
 
     <section id="capabilities">
@@ -257,57 +239,11 @@ footer{max-width:1120px;margin:0 auto;padding:24px;border-top:1px solid var(--bd
   </aside>
 </div>
 
-<!-- Reader View: Sample 1 -->
-<article class="reader" id="view-payments" hidden>
-  <a class="back-link mono" href="#overview" data-i="bk">← Back to overview</a>
-  <div class="eyebrow mono">samples/payment-orchestration-api.md</div>
-  <h1>Payment Orchestration REST API — Integration Guide</h1>
-  <p class="subtitle">Sanitized developer sample illustrating authentication, idempotent payment creation, and deterministic error handling.</p>
-  <div class="callout"><strong>Portfolio Note:</strong> Endpoints and placeholders below follow OpenAPI 3.0 conventions for demonstration purposes.</div>
-  <h3>1. Authentication &amp; Required Headers</h3>
-  <p>Authenticate requests using a Bearer token in the <code>Authorization</code> header. Pass a unique UUID v4 in <code>Idempotency-Key</code> on every <code>POST</code> request to safely retry timeouts without duplicate charges.</p>
-  <pre class="mono">POST /v1/payments HTTP/1.1
-Host: api.sandbox-payments.example
-Authorization: Bearer &lt;YOUR_API_TOKEN&gt;
-Content-Type: application/json
-Idempotency-Key: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d</pre>
-  <h3>2. Request Payload</h3>
-  <pre class="mono">{
-  "amount": 25000,
-  "currency": "BRL",
-  "payment_method": "credit_card",
-  "routing_rule": "smart_retry_acquirer",
-  "customer": {
-    "external_id": "cust_10492",
-    "tax_id": "000.000.000-00"
-  }
-}</pre>
-  <h3>3. HTTP Status &amp; Error Handling</h3>
-  <ul>
-    <li><code>201 Created</code> — Payment routed and authorized (or queued for asynchronous webhook confirmation).</li>
-    <li><code>409 Conflict</code> — Duplicate <code>Idempotency-Key</code> detected with a modified request body.</li>
-    <li><code>422 Unprocessable Entity</code> — Acquirer declined the transaction; inspect <code>error.decline_reason</code>.</li>
-  </ul>
-</article>
-
-<!-- Reader View: Sample 2 -->
-<article class="reader" id="view-oss" hidden>
-  <a class="back-link mono" href="#overview" data-i="bk">← Back to overview</a>
-  <div class="eyebrow mono">samples/oss-provisioning-runbook.md</div>
-  <h1>OSS Service Provisioning &amp; Fault Triage Runbook</h1>
-  <p class="subtitle">Modular operational guide refactored from legacy PDF documentation into single-source Markdown.</p>
-  <div class="callout"><strong>Docs-as-Code Standard:</strong> Designed for rapid NOC incident triage and clean Git diff reviews.</div>
-  <h3>Prerequisites</h3>
-  <ul>
-    <li>Valid Northbound Interface (NBI) credentials on the Service Orchestrator.</li>
-    <li>Allocated VLAN ID and MPLS tunnel parameters verified in Network Inventory.</li>
-  </ul>
-  <h3>Provisioning Sequence</h3>
-  <ol>
-    <li>Verify subscriber status via <code>GET /oss/v2/subscribers/{subscriberId}</code>.</li>
-    <li>Submit the service order payload to the activation queue.</li>
-    <li>Confirm asynchronous callback event (<code>state: PROVISIONED</code>) before closing the ticket.</li>
-  </ol>
+<!-- Reusable Reader View for External .md Files -->
+<article class="reader" id="doc-reader" hidden>
+  <a class="back-link mono" href="#samples" data-i="bk">← Back to overview</a>
+  <div class="eyebrow mono" id="doc-path"></div>
+  <div class="md-body" id="doc-content"></div>
 </article>
 
 <footer>
@@ -325,8 +261,6 @@ const I18N = {
     b1:"Read Documentation Samples",
     sp1:"Core Domains",sp2:"Authoring Stack",sp3:"Engineering Base",sp4:"Working Languages",
     s1:"Writing Samples",s1d:"Sanitized technical guides and reference architectures illustrating information structure, API clarity, and Docs-as-Code standards.",
-    p1t:"Payment Orchestration REST API — Integration Guide",p1d:"Quickstart covering Bearer authentication, UUID idempotency keys, multi-acquirer routing payloads, and deterministic HTTP error handling.",
-    p2t:"OSS Service Provisioning & Fault Triage Runbook",p2d:"Topic-based operational documentation refactored from legacy PDF manuals into single-source Markdown for NOC and QA teams.",
     p3t:"Public Markdown & OpenAPI Repositories",p3d:"Inspect repository structures, modular Markdown files, and version-controlled documentation workflows on GitHub.",
     s2:"Capabilities & Tooling",s2d:"End-to-end documentation lifecycle management alongside product, QA, and software engineering squads.",
     c1t:"API & Developer Portals",c1d:"OpenAPI/Swagger specifications, Postman collections, JSON payload validation, authentication flows, and webhook references.",
@@ -349,8 +283,6 @@ const I18N = {
     b1:"Ler Amostras de Documentação",
     sp1:"Domínios",sp2:"Stack de Escrita",sp3:"Base Técnica",sp4:"Idiomas",
     s1:"Amostras Técnicas",s1d:"Guias técnicos sanitizados e arquiteturas de referência demonstrando organização da informação, clareza em APIs e padrões Docs-as-Code.",
-    p1t:"Guia de Integração — API REST de Orquestração de Pagamentos",p1d:"Quickstart cobrindo autenticação Bearer, chaves de idempotência UUID, roteamento multiadquirente e tratamento de erros HTTP.",
-    p2t:"Runbook de Provisionamento e Triagem de Falhas OSS",p2d:"Documentação operacional modular refatorada de manuais PDF legados para Markdown em fonte única para times de NOC e QA.",
     p3t:"Repositórios Públicos em Markdown e OpenAPI",p3d:"Explore estruturas de repositório, arquivos Markdown modulares e fluxos de documentação versionados no GitHub.",
     s2:"Competências e Ferramentas",s2d:"Gestão completa do ciclo de vida da documentação junto a squads de produto, QA e engenharia de software.",
     c1t:"APIs e Portais para Desenvolvedores",c1d:"Especificações OpenAPI/Swagger, coleções Postman, validação de payloads JSON, fluxos de autenticação e referências de webhooks.",
@@ -368,12 +300,47 @@ const I18N = {
 };
 
 const root = document.documentElement;
+let currentLang = "en";
+let manifest = [];
+
 const store = {
   get: k => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
 };
 
+function renderSampleCards() {
+  const container = document.getElementById("dynamic-samples");
+  const dict = I18N[currentLang] || I18N.en;
+
+  const cardsHtml = manifest.map(item => {
+    const meta = item[currentLang] || item.en;
+    const pills = (item.tags || []).map(t => `<span class="pill">${t}</span>`).join("");
+    return `
+      <a class="sample-card" href="#doc/${item.slug}">
+        <div>
+          <h3>${meta.title}</h3>
+          <p>${meta.description}</p>
+          <div class="pill-row">${pills}</div>
+        </div>
+        <span class="arrow mono">→</span>
+      </a>`;
+  }).join("");
+
+  const githubCard = `
+    <a class="sample-card" href="https://github.com/mmestevestw" target="_blank" rel="noopener">
+      <div>
+        <h3>${dict.p3t}</h3>
+        <p>${dict.p3d}</p>
+        <div class="pill-row"><span class="pill">Git CLI</span><span class="pill">Markdown</span><span class="pill">DITA XML</span></div>
+      </div>
+      <span class="arrow mono">↗</span>
+    </a>`;
+
+  container.innerHTML = cardsHtml + githubCard;
+}
+
 function applyLang(lang) {
+  currentLang = lang;
   const dict = I18N[lang] || I18N.en;
   root.lang = lang === "pt" ? "pt-BR" : "en";
   document.querySelectorAll("[data-i]").forEach(el => {
@@ -384,6 +351,8 @@ function applyLang(lang) {
     btn.setAttribute("aria-pressed", btn.dataset.l === lang);
   });
   store.set("lang", lang);
+  renderSampleCards();
+  if (location.hash.startsWith("#doc/")) syncView();
 }
 
 document.querySelectorAll("[data-l]").forEach(btn => {
@@ -400,25 +369,49 @@ document.getElementById("th").addEventListener("click", () => {
 
 const savedTheme = store.get("theme");
 if (savedTheme === "light" || savedTheme === "dark") root.setAttribute("data-theme", savedTheme);
-applyLang(store.get("lang") || "en");
 
-function syncView() {
+async function syncView() {
   const hash = location.hash;
   const home = document.getElementById("portal-home");
-  const s1 = document.getElementById("view-payments");
-  const s2 = document.getElementById("view-oss");
-  s1.hidden = hash !== "#sample-payments";
-  s2.hidden = hash !== "#sample-oss";
-  home.hidden = !s1.hidden || !s2.hidden;
-  if (!home.hidden && hash.length > 1) {
-    const target = document.getElementById(hash.slice(1));
-    if (target) target.scrollIntoView();
+  const reader = document.getElementById("doc-reader");
+
+  if (hash.startsWith("#doc/")) {
+    const slug = hash.replace("#doc/", "");
+    const entry = manifest.find(m => m.slug === slug);
+    const filePath = entry
+      ? (currentLang === "pt" && entry.file_pt ? entry.file_pt : entry.file)
+      : `samples/${slug}.md`;  home.hidden = true; reader.hidden = false; document.getElementById("doc-path").textContent = filePath; document.getElementById("doc-content").innerHTML = "<p>Loading documentation...</p>"; window.scrollTo(0, 0);  try { const res = await fetch(filePath); if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const mdText = await res.text();
+      document.getElementById("doc-content").innerHTML = marked.parse(mdText);
+    } catch (err) {
+      document.getElementById("doc-content").innerHTML =
+        `<p>Could not load <code>${filePath}</code>. Make sure the file exists in your repository.</p>`;
+    }
   } else {
-    window.scrollTo(0, 0);
+    reader.hidden = true;
+    home.hidden = false;
+    if (hash.length > 1) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
   }
 }
-window.addEventListener("hashchange", syncView);
-syncView();
+
+async function init() {
+  try {
+    const res = await fetch("samples/manifest.json");
+    if (res.ok) manifest = await res.json();
+  } catch (e) {
+    console.warn("Manifest not loaded:", e);
+  }
+  applyLang(store.get("lang") || "en");
+  window.addEventListener("hashchange", syncView);
+  syncView();
+}
+
+init();
 </script>
 </body>
 </html>
