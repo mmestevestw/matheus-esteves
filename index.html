@@ -116,22 +116,8 @@ footer{max-width:1120px;margin:0 auto;padding:24px;border-top:1px solid var(--bd
 </head>
 <body>
 
-<!-- Container onde o documento será exibido -->
-<div id="sample-viewer" class="markdown-body"></div>
 
-<!-- Parser leve de Markdown -->
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script>
-  async function loadSample(filePath) {
-    const viewer = document.getElementById('sample-viewer');
-    try {
-      const response = await fetch(filePath);
-      if (!response.ok) throw new Error('Arquivo não encontrado');
-      const markdownText = await response.text();
-      viewer.innerHTML = marked.parse(markdownText);
-    } catch (error) {
-      viewer.innerHTML = `<p>Erro ao carregar a amostra: ${error.message}</p>`;
-    }
+
   }
 
   // Conecta o clique dos cards ao carregador
@@ -184,13 +170,19 @@ footer{max-width:1120px;margin:0 auto;padding:24px;border-top:1px solid var(--bd
     <section id="samples">
       <h2 data-i="s1">Writing Samples</h2>
       <p class="sec-desc" data-i="s1d">Sanitized technical guides and reference architectures illustrating information structure, API clarity, and Docs-as-Code standards.</p>
-      <div class="sample-list" id="dynamic-samples"></div>
+      <div class="sample-list" id="dynamic-samples">  
+        <div class="sample-card" data-sample="samples/order-care-product-overview.md">
+      </div>
       
-      <div class="sample-card" data-sample="samples/order-care-product-overview.md">
+    
       <h3>Enterprise Order Care (EOC) — Product Overview</h3>
       <p>Architectural and functional overview of a cloud-native, catalog-driven Order Management System (TM Forum Open APIs).</p>
-      <span class="tag">Architecture</span>
-      <span class="tag">OSS/BSS</span>
+      <div class="tags">
+        <span class="tag">Architecture</span>
+        <span class="tag">OSS/BSS</span>
+        <span class="tag">TM Forum APIs</span>
+        <span class="tag">Cloud-Native</span>
+      </div>
 </div>
     </section>
 
