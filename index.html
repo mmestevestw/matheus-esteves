@@ -107,7 +107,7 @@ h2{font-size:22px;margin:0 0 8px;letter-spacing:-.015em}
 .md-body pre code{color:var(--fg)}
 .md-body h2{margin:32px 0 10px;font-size:21px}
 .md-body h3{margin:26px 0 8px;font-size:18px}
-.md-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.md-body table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;display:block;overflow-x:auto}
 .md-body th,.md-body td{border:1px solid var(--bd);padding:8px 12px;text-align:left}
 .md-body th{background:var(--surface)}
 
@@ -160,23 +160,8 @@ footer{max-width:1120px;margin:0 auto;padding:24px;border-top:1px solid var(--bd
     <section id="samples">
       <h2 data-i="s1">Writing Samples</h2>
       <p class="sec-desc" data-i="s1d">Sanitized technical guides and reference architectures illustrating information structure, API clarity, and Docs-as-Code standards.</p>
-      <div class="sample-list" id="dynamic-samples">  
-        <div class="sample-card" data-sample="samples/order-care-product-overview.md">
-      </div>
-      
-    
-      <h3>Enterprise Order Care (EOC) — Product Overview</h3>
-      <p>Architectural and functional overview of a cloud-native, catalog-driven Order Management System (TM Forum Open APIs).</p>
-      <div class="tags">
-        <span class="tag">Architecture</span>
-        <span class="tag">OSS/BSS</span>
-        <span class="tag">TM Forum APIs</span>
-        <span class="tag">Cloud-Native</span>
-      </div>
-</div>
+      <div class="sample-list" id="dynamic-samples"></div>
     </section>
-
-    
 
     <section id="capabilities">
       <h2 data-i="s2">Capabilities &amp; Tooling</h2>
@@ -286,166 +271,4 @@ const I18N = {
     x1t:"Senior & Mid-Level Technical Writer (OSS/BSS)",x1d:"Authored architecture guides, API documentation, and operational manuals for large-scale telecom Operations and Business Support Systems in Agile squads.",
     x2t:"Technical Writer — Payment Orchestration",x2d:"Built the technical documentation function from the ground up, delivering developer integration guides, internal playbooks, and API workflows.",
     x3t:"Telecom Engineering & Documentation Background",x3d:"Hands-on experience across carrier network operations, QA validation, and technical documentation in enterprise environments.",
-    x4t:"Education & Certifications",x4d:"B.Sc. in Telecommunications Engineering (UFF) with 1-year academic exchange in EE/CS at Idaho State University (USA); MBA in Technology Business Management (Inatel); C1 Advanced English (ECCE).",
-    s4:"Contact",ct:"Open to Senior Technical Writer, API Documentation Specialist, and Information Architecture roles.",em:"Send an Email",
-    bk:"← Back to overview"
-  },
-  pt: {
-    n0:"Visão Geral",n1:"Amostras Técnicas",n2:"Competências e Stack",n3:"Experiência e Formação",n4:"Contato",toc:"Nesta página",
-    avail:"Disponível para Vagas Remotas Globais e Híbridas (UTC-3)",
-    h1:"Senior Technical Writer & Engenheiro de Telecomunicações",
-    lead:"Tradução de plataformas OSS/BSS complexas, APIs de orquestração de pagamentos e arquiteturas de rede em documentação estruturada para desenvolvedores com fluxos Docs-as-Code.",
-    b1:"Ler Amostras de Documentação",
-    sp1:"Domínios",sp2:"Stack de Escrita",sp3:"Base Técnica",sp4:"Idiomas",
-    s1:"Amostras Técnicas",s1d:"Guias técnicos sanitizados e arquiteturas de referência demonstrando organização da informação, clareza em APIs e padrões Docs-as-Code.",
-    p3t:"Repositórios Públicos em Markdown e OpenAPI",p3d:"Explore estruturas de repositório, arquivos Markdown modulares e fluxos de documentação versionados no GitHub.",
-    s2:"Competências e Ferramentas",s2d:"Gestão completa do ciclo de vida da documentação junto a squads de produto, QA e engenharia de software.",
-    c1t:"APIs e Portais para Desenvolvedores",c1d:"Especificações OpenAPI/Swagger, coleções Postman, validação de payloads JSON, fluxos de autenticação e referências de webhooks.",
-    c2t:"Docs-as-Code e Migração de Legado",c2d:"Conversão de especificações monolíticas em Word e PDF para tópicos modulares em Markdown e DITA XML gerenciados via pull requests no Git.",
-    c3t:"Engenharia de Telecom e Redes",c3d:"Manuais de arquitetura de sistemas, fluxos de provisionamento de rede, guias de troubleshooting de KPIs e release notes ágeis.",
-    c4t:"Governança Documental",c4d:"Estruturação de processos de documentação do zero, criação de guias de estilo, glossários terminológicos e ciclos de revisão.",
-    s3:"Experiência e Formação",
-    x1t:"Senior & Mid-Level Technical Writer (OSS/BSS)",x1d:"Produção de guias de arquitetura, documentação de APIs e manuais operacionais para sistemas OSS/BSS de telecomunicações em squads ágeis.",
-    x2t:"Technical Writer — Orquestração de Pagamentos",x2d:"Estruturação da área de documentação técnica do zero, entregando guias de integração para desenvolvedores, playbooks internos e fluxos de API.",
-    x3t:"Base em Engenharia de Telecom e Documentação",x3d:"Experiência prática em operações de redes de operadoras, validação de QA e documentação técnica em ambientes corporativos.",
-    x4t:"Formação Acadêmica e Certificações",x4d:"Graduação em Engenharia de Telecomunicações (UFF) com intercâmbio de 1 ano em Eng. Elétrica/Computação na Idaho State University (EUA); MBA em Gestão de Negócios Tecnológicos (Inatel); Inglês Avançado C1 (ECCE).",
-    s4:"Contato",ct:"Disponível para posições de Senior Technical Writer, Especialista em Documentação de APIs e Arquitetura da Informação.",em:"Enviar E-mail",
-    bk:"← Voltar à visão geral"
-  }
-};
-
-const root = document.documentElement;
-let currentLang = "en";
-let manifest = [];
-
-const store = {
-  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
-  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
-};
-
-function renderSampleCards() {
-  const container = document.getElementById("dynamic-samples");
-  const dict = I18N[currentLang] || I18N.en;
-
-  const cardsHtml = manifest.map(item => {
-    const meta = item[currentLang] || item.en;
-    const pills = (item.tags || []).map(t => `<span class="pill">${t}</span>`).join("");
-    return `
-      <a class="sample-card" href="#doc/${item.slug}">
-        <div>
-          <h3>${meta.title}</h3>
-          <p>${meta.description}</p>
-          <div class="pill-row">${pills}</div>
-        </div>
-        <span class="arrow mono">→</span>
-      </a>`;
-  }).join("");
-
-  const githubCard = `
-    <a class="sample-card" href="https://github.com/mmestevestw" target="_blank" rel="noopener">
-      <div>
-        <h3>${dict.p3t}</h3>
-        <p>${dict.p3d}</p>
-        <div class="pill-row"><span class="pill">Git CLI</span><span class="pill">Markdown</span><span class="pill">DITA XML</span></div>
-      </div>
-      <span class="arrow mono">↗</span>
-    </a>`;
-
-  container.innerHTML = cardsHtml + githubCard;
-}
-
-function applyLang(lang) {
-  currentLang = lang;
-  const dict = I18N[lang] || I18N.en;
-  root.lang = lang === "pt" ? "pt-BR" : "en";
-  document.querySelectorAll("[data-i]").forEach(el => {
-    const val = dict[el.dataset.i];
-    if (val) el.textContent = val;
-  });
-  document.querySelectorAll("[data-l]").forEach(btn => {
-    btn.setAttribute("aria-pressed", btn.dataset.l === lang);
-  });
-  store.set("lang", lang);
-  renderSampleCards();
-  if (location.hash.startsWith("#doc/")) syncView();
-}
-
-document.querySelectorAll("[data-l]").forEach(btn => {
-  btn.addEventListener("click", () => applyLang(btn.dataset.l));
-});
-
-document.getElementById("th").addEventListener("click", () => {
-  const dark = root.getAttribute("data-theme") === "dark" ||
-    (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  const next = dark ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  store.set("theme", next);
-});
-
-const savedTheme = store.get("theme");
-if (savedTheme === "light" || savedTheme === "dark") root.setAttribute("data-theme", savedTheme);
-
-async function syncView() {
-  const hash = location.hash;
-  const home = document.getElementById("portal-home");
-  const reader = document.getElementById("doc-reader");
-
-  if (hash.startsWith("#doc/")) {
-    const slug = hash.replace("#doc/", "");
-    const entry = manifest.find(m => m.slug === slug);
-    const filePath = entry
-      ? (currentLang === "pt" && entry.file_pt ? entry.file_pt : entry.file)
-      : `samples/${slug}.md`;  home.hidden = true; reader.hidden = false; document.getElementById("doc-path").textContent = filePath; document.getElementById("doc-content").innerHTML = "<p>Loading documentation...</p>"; window.scrollTo(0, 0);  try { const res = await fetch(filePath); if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const mdText = await res.text();
-      document.getElementById("doc-content").innerHTML = marked.parse(mdText);
-    } catch (err) {
-      document.getElementById("doc-content").innerHTML =
-        `<p>Could not load <code>${filePath}</code>. Make sure the file exists in your repository.</p>`;
-    }
-  } else {
-    reader.hidden = true;
-    home.hidden = false;
-    if (hash.length > 1) {
-      const target = document.getElementById(hash.slice(1));
-      if (target) target.scrollIntoView();
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }
-}
-
-const DEFAULT_SAMPLES = [
-  {
-    slug: "order-care-product-overview",
-    file: "samples/order-care-product-overview.md",
-    tags: ["Architecture", "OSS/BSS", "TM Forum APIs", "Cloud-Native"],
-    en: {
-      title: "Enterprise Order Care (EOC) — Product Overview",
-      description: "Architectural and functional overview of a cloud-native, catalog-driven Order Management System aligned with TM Forum Open APIs."
-    },
-    pt: {
-      title: "Enterprise Order Care (EOC) — Visão Geral do Produto",
-      description: "Visão arquitetural e funcional de um sistema de gerenciamento de pedidos (OMS) cloud-native orientado a catálogo (TM Forum Open APIs)."
-    }
-  }
-];
-
-async function init() {
-  try {
-    const res = await fetch("samples/manifest.json");
-    manifest = res.ok ? await res.json() : DEFAULT_SAMPLES;
-  } catch (e) {
-    manifest = DEFAULT_SAMPLES;
-  }
-  applyLang(store.get("lang") || "en");
-  window.addEventListener("hashchange", syncView);
-  syncView();
-}
-
-init();
-</script>
-
-init();
-</script>
-</body>
-</html>
+    x4t:"Education & Certifications",x4d:"B.Sc. in Telecommunications Engineering (UFF) with 1-year academic exchange
