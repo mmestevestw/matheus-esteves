@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Matheus Esteves · Senior Technical Writer &amp; Telecom Engineer</title>
+<meta name="description" content="Technical Documentation Portfolio of Matheus Marques Esteves — OSS/BSS Systems, Payment Orchestration APIs, OpenAPI/Swagger, and Docs-as-Code.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#f8fafc;--sidebar:#ffffff;--fg:#0f172a;--mut:#475569;--card:#ffffff;--bd:#e2e8f0;
+  --ac:#059669;--ac-hover:#047857;--soft:#ecfdf5;--code-bg:#f1f5f9;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0f17;--sidebar:#111827;--fg:#f1f5f9;--mut:#94a3b8;--card:#111827;--bd:#1e293b;
+    --ac:#10b981;--ac-hover:#34d399;--soft:#064e3b;--code-bg:#0f172a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f17;--sidebar:#111827;--fg:#f1f5f9;--mut:#94a3b8;--card:#111827;--bd:#1e293b;
+  --ac:#10b981;--ac-hover:#34d399;--soft:#064e3b;--code-bg:#0f172a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;min-height:100vh}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+a{color:inherit}
+
+/* Sidebar Navigation (Docs-style layout) */
+aside{width:260px;flex:none;background:var(--sidebar);border-right:1px solid var(--bd);padding:28px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between}
+.brand{font-weight:700;font-size:17px;text-decoration:none;display:block;margin-bottom:4px}
+.brand span{color:var(--ac)}
+.sub-brand{font-size:12px;color:var(--mut);margin-bottom:24px}
+.nav-group{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:18px 0 8px;font-weight:600}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{text-decoration:none;color:var(--mut);font-size:14px;padding:6px 10px;border-radius:8px;transition:all .15s}
+nav a:hover{background:var(--soft);color:var(--ac)}
+.controls{display:flex;gap:6px;padding-top:16px;border-top:1px solid var(--bd)}
+button{font:inherit;cursor:pointer;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:7px;padding:5px 10px;font-size:12.5px}
+button[aria-pressed="true"]{border-color:var(--ac);color:var(--ac);font-weight:600;background:var(--soft)}
+
+/* Main Content */
+.wrapper{flex:1;max-width:920px;margin:0 auto;padding:40px 36px 64px}
+@media(max-width:860px){
+  body{flex-direction:column}
+  aside{width:100%;height:auto;position:sticky;top:0;z-index:20;padding:14px 20px;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--bd)}
+  .sub-brand,.nav-group{display:none}
+  nav{flex-direction:row;gap:12px;overflow-x:auto}
+  .controls{border-top:0;padding-top:0}
+  .wrapper{padding:28px 20px 48px}
+}
+
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;padding:4px 12px;border-radius:99px;background:var(--soft);color:var(--ac);font-weight:500;margin-bottom:14px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--ac)}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+.lead{color:var(--mut);font-size:16.5px;max-width:680px;margin:0 0 24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--bd);background:var(--card);text-decoration:none;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--ac);color:var(--ac)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.p:hover{background:var(--ac-hover);color:#fff}
+
+pre{margin:0;background:var(--code-bg);border:1px solid var(--bd);border-radius:10px;padding:16px;font-size:13px;line-height:1.65;overflow-x:auto}
+pre b{color:var(--ac);font-weight:600}
+pre em{color:var(--mut);font-style:normal}
+
+section{padding-top:48px}
+h2{font-size:21px;margin:0 0 18px;padding-bottom:8px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px}
+h2 span{color:var(--ac);font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.card .meta{color:var(--ac);font-size:12px;margin-bottom:6px}
+a.card{text-decoration:none;display:block;transition:transform .12s,border-color .15s}
+a.card:hover{border-color:var(--ac);transform:translateY(-2px)}
+
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:5px;background:var(--code-bg);color:var(--mut);border:1px solid var(--bd)}
+
+.timeline{display:flex;flex-direction:column;gap:12px}
+.role-item{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px 18px}
+.role-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.role-title{font-weight:700;font-size:15.5px}
+.role-org{color:var(--ac);font-weight:600;font-size:14px}
+.role-item p{margin:0;color:var(--mut);font-size:14px}
+
+details{background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:13px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;font-size:14.5px}
+details p,details ul{color:var(--mut);margin:8px 0 0;font-size:14px}
+
+[hidden]{display:none!important}
+.back{color:var(--ac);text-decoration:none;font-weight:600;font-size:14px;display:inline-block;margin-bottom:16px}
+.callout{background:var(--soft);border-left:3px solid var(--ac);border-radius:6px;padding:12px 16px;margin:16px 0;font-size:14px}
+.doc-view h3{font-size:18px;margin:24px 0 8px}
+.doc-view code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--ac)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--bd);color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+
+<aside>
+  <div>
+    <a class="brand mono" href="#overview">matheus<span>-</span>esteves</a>
+    <div class="sub-brand mono">docs.mmestevestw.github.io</div>
+    <div class="nav-group" data-i="nav_doc">Documentation</div>
+    <nav>
+      <a href="#overview" data-i="n0">Overview</a>
+      <a href="#expertise" data-i="n1">Expertise</a>
+      <a href="#samples" data-i="n2">Writing Samples</a>
+      <a href="#experience" data-i="n3">Experience &amp; Education</a>
+      <a href="#faq" data-i="n4">FAQ</a>
+      <a href="#contact" data-i="n5">Contact</a>
+    </nav>
+  </div>
+  <div class="controls">
+    <button data-l="en" aria-pressed="true">EN</button>
+    <button data-l="pt" aria-pressed="false">PT</button>
+    <button id="th" aria-label="Toggle theme">◐</button>
+  </div>
+</aside>
+
+<div class="wrapper">
+  <main id="main-view">
+    <div id="overview">
+      <div class="badge mono"><i></i><span data-i="open">Open to Global Remote &amp; Hybrid Roles (UTC-3)</span></div>
+      <h1 data-i="h1">Technical documentation engineered for clarity and scale.</h1>
+      <p class="lead" data-i="lead">Senior Technical Writer &amp; Telecommunications Engineer specializing in OSS/BSS platforms, Payment Orchestration APIs, OpenAPI specifications, and Docs-as-Code workflows.</p>
+      <div class="btns">
+        <a class="btn p" href="#samples" data-i="b1">Explore Samples</a>
+        <a class="btn" href="https://github.com/mmestevestw/matheus-esteves" target="_blank" rel="noopener" data-i="b2">Repository Source</a>
+        <a class="btn" href="#contact" data-i="b3">Get in Touch</a>
+      </div>
+
+      <pre class="mono"><em># docs-config.yml</em>
+<b>author:</b> Matheus Marques Esteves
+<b>title:</b> Senior Technical Writer
+<b>degree:</b> B.Sc. Telecommunications Engineering (UFF / Idaho State Univ.)
+<b>postgrad:</b> MBA in Technology Business Management (Inatel)
+<b>domains:</b> [oss-bss, payment-orchestration, rest-apis, cloud-networks]
+<b>docs_stack:</b> [git, markdown, openapi-3.0, dita-xml, postman, swagger]
+<b>languages:</b> [english-c1-certified, portuguese-native]</pre>
+    </div>
+
+    <section id="expertise">
+      <h2><span class="mono">01</span> <span data-i="s1">Core Expertise</span></h2>
+      <div class="grid">
+        <div class="card">
+          <div class="meta mono">API &amp; DEVELOPER DOCS</div>
+          <h3 data-i="e1t">REST APIs &amp; Integration Guides</h3>
+          <p data-i="e1d">Authoring OpenAPI/Swagger specs, authentication flows, idempotency guides, webhook payloads, and Postman collections validated against real JSON responses.</p>
+        </div>
+        <div class="card">
+          <div class="meta mono">DOCS-AS-CODE</div>
+          <h3 data-i="e2t">Structured Authoring &amp; Migration</h3>
+          <p data-i="e2d">Refactoring monolithic Word and PDF manuals into modular, topic-based Markdown and DITA XML repositories managed via Git pull requests.</p>
+        </div>
+        <div class="card">
+          <div class="meta mono">TELECOM &amp; OSS/BSS</div>
+          <h3 data-i="e3t">Carrier-Grade System Manuals</h3>
+          <p data-i="e3d">Architecture references, PTN/MPLS provisioning guides, KPI troubleshooting runbooks, and release documentation for enterprise telecom ecosystems.</p>
+        </div>
+        <div class="card">
+          <div class="meta mono">DOCUMENTATION OPS</div>
+          <h3 data-i="e4t">Governance from Scratch</h3>
+          <p data-i="e4d">Building documentation processes, style guides, terminology glossaries, and QA validation loops in Agile product and engineering squads.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="samples">
+      <h2><span class="mono">02</span> <span data-i="s2">Writing Samples</span></h2>
+      <div class="grid">
+        <a class="card" href="#sample-payment-api">
+          <div class="meta mono">samples/payment-api.md</div>
+          <h3 data-i="p1t">Payment Orchestration REST API Guide</h3>
+          <p data-i="p1d">Quickstart and endpoint reference covering Bearer auth, idempotency keys, multi-acquirer routing, and HTTP error codes.</p>
+          <div class="tags"><span class="tag">OpenAPI</span><span class="tag">REST</span><span class="tag">JSON</span></div>
+        </a>
+        <a class="card" href="#sample-oss-runbook">
+          <div class="meta mono">samples/oss-provisioning.md</div>
+          <h3 data-i="p2t">OSS Service Provisioning &amp; Fault Runbook</h3>
+          <p data-i="p2d">Sanitized operational guide refactored from legacy PDF documentation into modular Docs-as-Code Markdown.</p>
+          <div class="tags"><span class="tag">OSS/BSS</span><span class="tag">Markdown</span><span class="tag">Runbook</span></div>
+        </a>
+        <a class="card" href="https://github.com/mmestevestw" target="_blank" rel="noopener">
+          <div class="meta mono">github.com/mmestevestw</div>
+          <h3 data-i="p3t">GitHub Docs-as-Code Repositories</h3>
+          <p data-i="p3d">Browse version-controlled Markdown samples, OpenAPI definitions, and documentation repository structures.</p>
+          <div class="tags"><span class="tag">Git</span><span class="tag">Markdown</span><span class="tag">DITA</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2><span class="mono">03</span> <span data-i="s3">Experience &amp; Education</span></h2>
+      <div class="timeline">
+        <div class="role-item">
+          <div class="role-head">
+            <span class="role-title" data-i="x1t">Senior &amp; Mid-Level Technical Writer — OSS/BSS Systems</span>
+            <span class="role-org mono">Inatel (Ericsson Projects)</span>
+          </div>
+          <p data-i="x1d">Authored and maintained technical guides, system architecture manuals, and API documentation for telecom Operations and Business Support Systems in Agile squads.</p>
+        </div>
+        <div class="role-item">
+          <div class="role-head">
+            <span class="role-title" data-i="x2t">Technical Writer — Payment Orchestration</span>
+            <span class="role-org mono">Blu Payments</span>
+          </div>
+          <p data-i="x2d">Established technical documentation practices from scratch, creating developer integration guides, internal playbooks, and API workflows for fintech infrastructure.</p>
+        </div>
+        <div class="role-item">
+          <div class="role-head">
+            <span class="role-title" data-i="x3t">Technical Documentation &amp; Telecom Background</span>
+            <span class="role-org mono">Open Labs · Orange Business Services</span>
+          </div>
+          <p data-i="x3d">Hands-on experience across telecommunications network operations, QA validation, and technical documentation in enterprise environments.</p>
+        </div>
+        <div class="role-item">
+          <div class="role-head">
+            <span class="role-title" data-i="x4t">Academic Credentials &amp; Certifications</span>
+            <span class="role-org mono">UFF · Idaho State University · Inatel · Univ. of Michigan</span>
+          </div>
+          <p data-i="x4d">B.Sc. in Telecommunications Engineering (UFF) with 1-year exchange in EE/CS at Idaho State University (USA); MBA in Technology Business Management (Inatel); C1 Advanced English (ECCE).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2><span class="mono">04</span> <span data-i="s4">FAQ</span></h2>
+      <details>
+        <summary data-i="q1">How does your engineering background improve your documentation?</summary>
+        <p data-i="a1">With a Telecommunications Engineering degree, I independently test endpoints in Postman, inspect JSON/XML schemas, understand network protocols, and collaborate directly with developers and QA engineers—reducing SME bottlenecks.</p>
+      </details>
+      <details>
+        <summary data-i="q2">How do you sanitize proprietary docs for a public portfolio?</summary>
+        <p data-i="a2">All public samples replace proprietary endpoints, credentials, and internal architectures with generalized domain models while preserving the exact information architecture, tone, and technical rigor used in production.</p>
+      </details>
+      <details>
+        <summary data-i="q3">Are you open to international remote positions?</summary>
+        <p data-i="a3">Yes. I hold a University of Michigan C1 Advanced English certification (ECCE), studied engineering in the United States, and have extensive experience writing documentation in English for global teams in UTC-3.</p>
+      </details>
+    </section>
+
+    <section id="contact">
+      <h2><span class="mono">05</span> <span data-i="s5">Contact</span></h2>
+      <p class="lead" data-i="ct">Reach out for Senior Technical Writer, API Documentation, or Information Architecture opportunities.</p>
+      <div class="btns">
+        <a class="btn p" href="https://github.com/mmestevestw" target="_blank" rel="noopener">GitHub (@mmestevestw)</a>
+        <a class="btn" href="https://www.linkedin.com/in/matheus-marques-esteves-b4207234/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:mmesteves13@gmail.com">Email</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sample 1 Reader -->
+  <div class="doc-view" id="view-payment-api" hidden>
+    <a class="back mono" href="#overview" data-i="bk">← Back to portfolio</a>
+    <div class="badge mono">samples/payment-api.md</div>
+    <h1>Payment Orchestration REST API — Integration Guide</h1>
+    <p class="lead">Sanitized developer sample illustrating authentication, idempotent payment creation, and deterministic error handling.</p>
+    <div class="callout"><strong>Portfolio Note:</strong> Endpoints and tokens below are illustrative examples structured according to OpenAPI 3.0 standards.</div>
+    <h3>1. Authentication &amp; Headers</h3>
+    <p>Authenticate requests using a Bearer token in the <code>Authorization</code> header. Include an <code>Idempotency-Key</code> (UUID v4) on all <code>POST</code> requests to safely retry network timeouts.</p>
+    <pre class="mono">POST /v1/payments HTTP/1.1
+Host: api.sandbox-payments.example
+Authorization: Bearer <YOUR_API_TOKEN>
+Content-Type: application/json
+Idempotency-Key: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d</pre>
+    <h3>2. Request Payload</h3>
+    <pre class="mono">{
+  "amount": 25000,
+  "currency": "BRL",
+  "payment_method": "credit_card",
+  "routing_rule": "smart_retry_acquirer",
+  "customer": {
+    "external_id": "cust_10492",
+    "tax_id": "000.000.000-00"
+  }
+}</pre>
+    <h3>3. HTTP Status &amp; Error Handling</h3>
+    <ul>
+      <li><code>201 Created</code> — Transaction routed and authorized (or queued for async webhook).</li>
+      <li><code>409 Conflict</code> — The same <code>Idempotency-Key</code> was reused with a modified request body.</li>
+      <li><code>422 Unprocessable Entity</code> — Upstream acquirer declined the charge; inspect <code>error.decline_reason</code>.</li>
+    </ul>
+  </div>
+
+  <!-- Sample 2 Reader -->
+  <div class="doc-view" id="view-oss-runbook" hidden>
+    <a class="back mono" href="#overview" data-i="bk">← Back to portfolio</a>
+    <div class="badge mono">samples/oss-provisioning.md</div>
+    <h1>OSS Service Provisioning &amp; Fault Triage Runbook</h1>
+    <p class="lead">Modular operational guide refactored from legacy PDF manuals into single-source Markdown.</p>
+    <div class="callout"><strong>Docs-as-Code Approach:</strong> Designed for rapid NOC troubleshooting and clean Git diff reviews.</div>
+    <h3>Prerequisites</h3>
+    <ul>
+      <li>Valid Northbound Interface (NBI) token on the Service Orchestrator.</li>
+      <li>Allocated VLAN ID and MPLS path verified in the Network Inventory module.</li>
+    </ul>
+    <h3>Activation Procedure</h3>
+    <ol>
+      <li>Query subscriber state via <code>GET /oss/v2/subscribers/{subscriberId}</code> and verify status is <code>ACTIVE</code>.</li>
+      <li>Dispatch the provisioning payload to the activation queue.</li>
+      <li>Monitor asynchronous callback events until <code>state: PROVISIONED</code> is returned.</li>
+    </ol>
+  </div>
+
+  <footer class="mono">© Matheus Marques Esteves · Hosted on GitHub Pages (mmestevestw/matheus-esteves)</footer>
+</div>
+
+<script>
+const T = {
+  en: {
+    nav_doc:"Documentation",n0:"Overview",n1:"Expertise",n2:"Writing Samples",n3:"Experience & Education",n4:"FAQ",n5:"Contact",
+    open:"Open to Global Remote & Hybrid Roles (UTC-3)",
+    h1:"Technical documentation engineered for clarity and scale.",
+    lead:"Senior Technical Writer & Telecommunications Engineer specializing in OSS/BSS platforms, Payment Orchestration APIs, OpenAPI specifications, and Docs-as-Code workflows.",
+    b1:"Explore Samples",b2:"Repository Source",b3:"Get in Touch",
+    s1:"Core Expertise",
+    e1t:"REST APIs & Integration Guides",e1d:"Authoring OpenAPI/Swagger specs, authentication flows, idempotency guides, webhook payloads, and Postman collections validated against real JSON responses.",
+    e2t:"Structured Authoring & Migration",e2d:"Refactoring monolithic Word and PDF manuals into modular, topic-based Markdown and DITA XML repositories managed via Git pull requests.",
+    e3t:"Carrier-Grade System Manuals",e3d:"Architecture references, PTN/MPLS provisioning guides, KPI troubleshooting runbooks, and release documentation for enterprise telecom ecosystems.",
+    e4t:"Governance from Scratch",e4d:"Building documentation processes, style guides, terminology glossaries, and QA validation loops in Agile product and engineering squads.",
+    s2:"Writing Samples",
+    p1t:"Payment Orchestration REST API Guide",p1d:"Quickstart and endpoint reference covering Bearer auth, idempotency
