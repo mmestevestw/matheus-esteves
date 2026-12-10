@@ -399,17 +399,36 @@ async function syncView() {
   }
 }
 
+const DEFAULT_SAMPLES = [
+  {
+    slug: "order-care-product-overview",
+    file: "samples/order-care-product-overview.md",
+    tags: ["Architecture", "OSS/BSS", "TM Forum APIs", "Cloud-Native"],
+    en: {
+      title: "Enterprise Order Care (EOC) — Product Overview",
+      description: "Architectural and functional overview of a cloud-native, catalog-driven Order Management System aligned with TM Forum Open APIs."
+    },
+    pt: {
+      title: "Enterprise Order Care (EOC) — Visão Geral do Produto",
+      description: "Visão arquitetural e funcional de um sistema de gerenciamento de pedidos (OMS) cloud-native orientado a catálogo (TM Forum Open APIs)."
+    }
+  }
+];
+
 async function init() {
   try {
     const res = await fetch("samples/manifest.json");
-    if (res.ok) manifest = await res.json();
+    manifest = res.ok ? await res.json() : DEFAULT_SAMPLES;
   } catch (e) {
-    console.warn("Manifest not loaded:", e);
+    manifest = DEFAULT_SAMPLES;
   }
   applyLang(store.get("lang") || "en");
   window.addEventListener("hashchange", syncView);
   syncView();
 }
+
+init();
+</script>
 
 init();
 </script>
