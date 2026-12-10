@@ -13,6 +13,32 @@
     }
   },
   {
+    "slug": "order-care-rest-api",
+    "file": "samples/order-care-rest-api.md",
+    "tags": ["REST API", "TMF622", "Idempotency", "JSON", "OSS/BSS"],
+    "en": {
+      "title": "Enterprise Order Care (EOC) — Customer Order Management REST API",
+      "description": "REST API reference covering idempotent order submission, sparse fieldsets, in-flight order amendments (PATCH), cancellations, and PoNR error handling."
+    },
+    "pt": {
+      "title": "Enterprise Order Care (EOC) — API REST de Gestão de Pedidos",
+      "description": "Referência de API REST cobrindo submissão idempotente de pedidos, filtros, alterações em voo (PATCH), cancelamentos e tratamento de erros de Point of No Return."
+    }
+  },
+  {
+    "slug": "catalog-manager-product-overview",
+    "file": "samples/catalog-manager-product-overview.md",
+    "tags": ["Architecture", "Product Catalog", "SID / TM Forum", "OSS/BSS"],
+    "en": {
+      "title": "Enterprise Catalog Manager (ECM) — Product Overview",
+      "description": "Architectural overview of a centralized Product and Service Catalog platform decoupling commercial offerings from technical CFS/RFS blueprints."
+    },
+    "pt": {
+      "title": "Enterprise Catalog Manager (ECM) — Visão Geral do Produto",
+      "description": "Visão arquitetural de uma plataforma centralizada de catálogo de produtos e serviços que desacopla ofertas comerciais de modelos técnicos CFS/RFS."
+    }
+  },
+  {
     "slug": "catalog-management-rest-api",
     "file": "samples/catalog-management-rest-api.md",
     "tags": ["REST API", "JSON", "TMF620", "OSS/BSS", "Docs-as-Code"],
