@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Matheus Marques Esteves — Senior Technical Writer</title>
+<meta name="description" content="Senior Technical Writer & Telecommunications Engineer specializing in OSS/BSS systems, Payment Orchestration APIs, and Docs-as-Code.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#ffffff;--surface:#f8fafc;--fg:#0f172a;--mut:#475569;--bd:#e2e8f0;
+  --ac:#2563eb;--ac-soft:#eff6ff;--code-bg:#f1f5f9;--nav-bg:rgba(255,255,255,.88);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#090d16;--surface:#111827;--fg:#f8fafc;--mut:#94a3b8;--bd:#1e293b;
+    --ac:#60a5fa;--ac-soft:#172554;--code-bg:#0f172a;--nav-bg:rgba(9,13,22,.88);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#090d16;--surface:#111827;--fg:#f8fafc;--mut:#94a3b8;--bd:#1e293b;
+  --ac:#60a5fa;--ac-soft:#172554;--code-bg:#0f172a;--nav-bg:rgba(9,13,22,.88);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.65 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+a{color:inherit}
+
+/* Top Developer Portal Bar */
+.topbar{position:sticky;top:0;z-index:30;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.identity{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px}
+.avatar{width:28px;height:28px;border-radius:7px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.subnav{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;gap:24px;overflow-x:auto}
+.subnav a{text-decoration:none;color:var(--mut);font-size:14px;padding:8px 2px 10px;border-bottom:2px solid transparent;white-space:nowrap;font-weight:500}
+.subnav a:hover{color:var(--fg);border-bottom-color:var(--ac)}
+.actions{display:flex;gap:6px;align-items:center}
+button{font:inherit;cursor:pointer;color:var(--fg);background:var(--surface);border:1px solid var(--bd);border-radius:6px;padding:4px 10px;font-size:12.5px}
+button[aria-pressed="true"]{background:var(--ac-soft);border-color:var(--ac);color:var(--ac);font-weight:600}
+
+/* Layout Grid: Main Column + Right TOC */
+.layout{max-width:1120px;margin:0 auto;padding:36px 24px 72px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:48px;align-items:start}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.toc{display:none}}
+
+.toc{position:sticky;top:112px;border-left:1px solid var(--bd);padding-left:16px}
+.toc-title{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);font-weight:700;margin-bottom:10px}
+.toc a{display:block;text-decoration:none;color:var(--mut);font-size:13px;padding:4px 0}
+.toc a:hover{color:var(--ac)}
+
+/* Hero Section */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ac);font-weight:600;margin-bottom:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:0 0 14px;letter-spacing:-.025em}
+.subtitle{color:var(--mut);font-size:17px;max-width:680px;margin:0 0 24px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:8px;border:1px solid var(--bd);background:var(--surface);text-decoration:none;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--ac);color:var(--ac)}
+.btn.primary{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.primary:hover{opacity:.92;color:#fff}
+
+/* Domain Spec Strip */
+.spec-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;padding:18px;background:var(--surface);border:1px solid var(--bd);border-radius:12px}
+.spec-item span{display:block;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.spec-item strong{font-size:14px;font-weight:600}
+
+/* Sections */
+section{margin-top:52px}
+h2{font-size:22px;margin:0 0 8px;letter-spacing:-.015em}
+.sec-desc{color:var(--mut);font-size:14.5px;margin:0 0 20px}
+
+/* Sample Cards */
+.sample-list{display:flex;flex-direction:column;gap:14px}
+.sample-card{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;background:var(--surface);border:1px solid var(--bd);border-radius:12px;text-decoration:none;transition:border-color .15s}
+.sample-card:hover{border-color:var(--ac)}
+.sample-card h3{margin:0 0 4px;font-size:16px}
+.sample-card p{margin:0;color:var(--mut);font-size:14px}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:11.5px;padding:2px 8px;border-radius:5px;background:var(--ac-soft);color:var(--ac);font-weight:500}
+.arrow{color:var(--ac);font-weight:700;font-size:18px;flex:none}
+
+/* Matrix Grid */
+.matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{padding:18px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
+.box h3{margin:0 0 6px;font-size:15.5px}
+.box p{margin:0;color:var(--mut);font-size:14px}
+
+/* Experience Table-like List */
+.exp-row{padding:16px 0;border-bottom:1px solid var(--bd)}
+.exp-row:last-child{border-bottom:0}
+.exp-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.exp-role{font-weight:700;font-size:15.5px}
+.exp-company{color:var(--ac);font-size:13.5px;font-weight:600}
+.exp-row p{margin:0;color:var(--mut);font-size:14px}
+
+/* Document Reader View */
+[hidden]{display:none!important}
+.reader{max-width:780px;margin:0 auto;padding:36px 24px 72px}
+.back-link{display:inline-block;color:var(--ac);text-decoration:none;font-weight:600;font-size:14px;margin-bottom:20px}
+.callout{background:var(--ac-soft);border-left:3px solid var(--ac);padding:12px 16px;border-radius:6px;font-size:14px;margin:18px 0}
+pre{background:var(--code-bg);border:1px solid var(--bd);border-radius:10px;padding:16px;font-size:13px;line-height:1.6;overflow-x:auto}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;color:var(--ac)}
+.reader h3{margin:28px 0 8px;font-size:18px}
+
+footer{max-width:1120px;margin:0 auto;padding:24px;border-top:1px solid var(--bd);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="identity" href="#overview">
+      <span class="avatar mono">ME</span>
+      <span>Matheus Marques Esteves</span>
+    </a>
+    <div class="actions">
+      <button data-l="en" aria-pressed="true">EN</button>
+      <button data-l="pt" aria-pressed="false">PT</button>
+      <button id="th" aria-label="Toggle color theme">◐</button>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="Primary sections">
+    <a href="#overview" data-i="n0">Overview</a>
+    <a href="#samples" data-i="n1">Writing Samples</a>
+    <a href="#capabilities" data-i="n2">Capabilities &amp; Stack</a>
+    <a href="#experience" data-i="n3">Experience &amp; Credentials</a>
+    <a href="#contact" data-i="n4">Contact</a>
+  </nav>
+</header>
+
+<div class="layout" id="portal-home">
+  <main>
+    <div id="overview">
+      <div class="eyebrow"><span class="dot"></span><span data-i="avail">Available for Global Remote &amp; Hybrid Roles (UTC-3)</span></div>
+      <h1 data-i="h1">Senior Technical Writer &amp; Telecommunications Engineer</h1>
+      <p class="subtitle" data-i="lead">I translate complex OSS/BSS platforms, payment orchestration APIs, and network architectures into structured, developer-ready documentation using Docs-as-Code workflows.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#samples" data-i="b1">Read Documentation Samples</a>
+        <a class="btn" href="https://github.com/mmestevestw" target="_blank" rel="noopener">GitHub (@mmestevestw)</a>
+        <a class="btn" href="https://www.linkedin.com/in/mmestevestw" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+      <div class="spec-strip">
+        <div class="spec-item"><span data-i="sp1">Core Domains</span><strong>OSS/BSS · Payments · APIs</strong></div>
+        <div class="spec-item"><span data-i="sp2">Authoring Stack</span><strong>Markdown · OpenAPI · DITA</strong></div>
+        <div class="spec-item"><span data-i="sp3">Engineering Base</span><strong>B.Sc. Telecom + MBA IT</strong></div>
+        <div class="spec-item"><span data-i="sp4">Working Languages</span><strong>English (C1) · Portuguese</strong></div>
+      </div>
+    </div>
+
+    <section id="samples">
+      <h2 data-i="s1">Writing Samples</h2>
+      <p class="sec-desc" data-i="s1d">Sanitized technical guides and reference architectures illustrating information structure, API clarity, and Docs-as-Code standards.</p>
+      <div class="sample-list">
+        <a class="sample-card" href="#sample-payments">
+          <div>
+            <h3 data-i="p1t">Payment Orchestration REST API — Integration Guide</h3>
+            <p data-i="p1d">Quickstart covering Bearer authentication, UUID idempotency keys, multi-acquirer routing payloads, and deterministic HTTP error handling.</p>
+            <div class="pill-row"><span class="pill">OpenAPI 3.0</span><span class="pill">REST / JSON</span><span class="pill">Fintech</span></div>
+          </div>
+          <span class="arrow mono">→</span>
+        </a>
+        <a class="sample-card" href="#sample-oss">
+          <div>
+            <h3 data-i="p2t">OSS Service Provisioning &amp; Fault Triage Runbook</h3>
+            <p data-i="p2d">Topic-based operational documentation refactored from legacy PDF manuals into single-source Markdown for NOC and QA teams.</p>
+            <div class="pill-row"><span class="pill">OSS/BSS</span><span class="pill">Docs-as-Code</span><span class="pill">PTN / MPLS</span></div>
+          </div>
+          <span class="arrow mono">→</span>
+        </a>
+        <a class="sample-card" href="https://github.com/mmestevestw" target="_blank" rel="noopener">
+          <div>
+            <h3 data-i="p3t">Public Markdown &amp; OpenAPI Repositories</h3>
+            <p data-i="p3d">Inspect repository structures, modular Markdown files, and version-controlled documentation workflows on GitHub.</p>
+            <div class="pill-row"><span class="pill">Git CLI</span><span class="pill">Markdown</span><span class="pill">DITA XML</span></div>
+          </div>
+          <span class="arrow mono">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <h2 data-i="s2">Capabilities &amp; Tooling</h2>
+      <p class="sec-desc" data-i="s2d">End-to-end documentation lifecycle management alongside product, QA, and software engineering squads.</p>
+      <div class="matrix">
+        <div class="box">
+          <h3 data-i="c1t">API &amp; Developer Portals</h3>
+          <p data-i="c1d">OpenAPI/Swagger specifications, Postman collections, JSON payload validation, authentication flows, and webhook references.</p>
+        </div>
+        <div class="box">
+          <h3 data-i="c2t">Docs-as-Code &amp; Legacy Migration</h3>
+          <p data-i="c2d">Converting monolithic Word and PDF specifications into modular Markdown and DITA XML topics managed through Git pull requests.</p>
+        </div>
+        <div class="box">
+          <h3 data-i="c3t">Telecom &amp; Network Engineering</h3>
+          <p data-i="c3d">System architecture manuals, network provisioning workflows, KPI troubleshooting guides, and Agile release notes.</p>
+        </div>
+        <div class="box">
+          <h3 data-i="c4t">Documentation Governance</h3>
+          <p data-i="c4d">Building documentation processes from scratch, establishing style guides, terminology standards, and peer-review pipelines.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 data-i="s3">Experience &amp; Credentials</h2>
+      <div class="exp-row">
+        <div class="exp-top">
+          <span class="exp-role" data-i="x1t">Senior &amp; Mid-Level Technical Writer (OSS/BSS)</span>
+          <span class="exp-company mono">Inatel</span>
+        </div>
+        <p data-i="x1d">Authored architecture guides, API documentation, and operational manuals for large-scale telecom Operations and Business Support Systems in Agile squads.</p>
+      </div>
+      <div class="exp-row">
+        <div class="exp-top">
+          <span class="exp-role" data-i="x2t">Technical Writer — Payment Orchestration</span>
+          <span class="exp-company mono">Blu Payments</span>
+        </div>
+        <p data-i="x2d">Built the technical documentation function from the ground up, delivering developer integration guides, internal playbooks, and API workflows.</p>
+      </div>
+      <div class="exp-row">
+        <div class="exp-top">
+          <span class="exp-role" data-i="x3t">Telecom Engineering &amp; Documentation Background</span>
+          <span class="exp-company mono">Open Labs · Orange Business Services</span>
+        </div>
+        <p data-i="x3d">Hands-on experience across carrier network operations, QA validation, and technical documentation in enterprise environments.</p>
+      </div>
+      <div class="exp-row">
+        <div class="exp-top">
+          <span class="exp-role" data-i="x4t">Education &amp; Certifications</span>
+          <span class="exp-company mono">UFF · Idaho State University · Inatel · Univ. of Michigan</span>
+        </div>
+        <p data-i="x4d">B.Sc. in Telecommunications Engineering (UFF) with 1-year academic exchange in EE/CS at Idaho State University (USA); MBA in Technology Business Management (Inatel); C1 Advanced English (ECCE).</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 data-i="s4">Contact</h2>
+      <p class="sec-desc" data-i="ct">Open to Senior Technical Writer, API Documentation Specialist, and Information Architecture roles.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:matheus@example.com" data-i="em">Send an Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/mmestevestw" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/mmestevestw" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title" data-i="toc">On this page</div>
+    <a href="#overview" data-i="n0">Overview</a>
+    <a href="#samples" data-i="n1">Writing Samples</a>
+    <a href="#capabilities" data-i="n2">Capabilities &amp; Stack</a>
+    <a href="#experience" data-i="n3">Experience &amp; Credentials</a>
+    <a href="#contact" data-i="n4">Contact</a>
+  </aside>
+</div>
+
+<!-- Reader View: Sample 1 -->
+<article class="reader" id="view-payments" hidden>
+  <a class="back-link mono" href="#overview" data-i="bk">← Back to overview</a>
+  <div class="eyebrow mono">samples/payment-orchestration-api.md</div>
+  <h1>Payment Orchestration REST API — Integration Guide</h1>
+  <p class="subtitle">Sanitized developer sample illustrating authentication, idempotent payment creation, and deterministic error handling.</p>
+  <div class="callout"><strong>Portfolio Note:</strong> Endpoints and placeholders below follow OpenAPI 3.0 conventions for demonstration purposes.</div>
+  <h3>1. Authentication &amp; Required Headers</h3>
+  <p>Authenticate requests using a Bearer token in the <code>Authorization</code> header. Pass a unique UUID v4 in <code>Idempotency-Key</code> on every <code>POST</code> request to safely retry timeouts without duplicate charges.</p>
+  <pre class="mono">POST /v1/payments HTTP/1.1
+Host: api.sandbox-payments.example
+Authorization: Bearer &lt;YOUR_API_TOKEN&gt;
+Content-Type: application/json
+Idempotency-Key: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d</pre>
+  <h3>2. Request Payload</h3>
+  <pre class="mono">{
+  "amount": 25000,
+  "currency": "BRL",
+  "payment_method": "credit_card",
+  "routing_rule": "smart_retry_acquirer",
+  "customer": {
+    "external_id": "cust_10492",
+    "tax_id": "000.000.000-00"
+  }
+}</pre>
+  <h3>3. HTTP Status &amp; Error Handling</h3>
+  <ul>
+    <li><code>201 Created</code> — Payment routed and authorized (or queued for asynchronous webhook confirmation).</li>
+    <li><code>409 Conflict</code> — Duplicate <code>Idempotency-Key</code> detected with a modified request body.</li>
+    <li><code>422 Unprocessable Entity</code> — Acquirer declined the transaction; inspect <code>error.decline_reason</code>.</li>
+  </ul>
+</article>
+
+<!-- Reader View: Sample 2 -->
+<article class="reader" id="view-oss" hidden>
+  <a class="back-link mono" href="#overview" data-i="bk">← Back to overview</a>
+  <div class="eyebrow mono">samples/oss-provisioning-runbook.md</div>
+  <h1>OSS Service Provisioning &amp; Fault Triage Runbook</h1>
+  <p class="subtitle">Modular operational guide refactored from legacy PDF documentation into single-source Markdown.</p>
+  <div class="callout"><strong>Docs-as-Code Standard:</strong> Designed for rapid NOC incident triage and clean Git diff reviews.</div>
+  <h3>Prerequisites</h3>
+  <ul>
+    <li>Valid Northbound Interface (NBI) credentials on the Service Orchestrator.</li>
+    <li>Allocated VLAN ID and MPLS tunnel parameters verified in Network Inventory.</li>
+  </ul>
+  <h3>Provisioning Sequence</h3>
+  <ol>
+    <li>Verify subscriber status via <code>GET /oss/v2/subscribers/{subscriberId}</code>.</li>
+    <li>Submit the service order payload to the activation queue.</li>
+    <li>Confirm asynchronous callback event (<code>state: PROVISIONED</code>) before closing the ticket.</li>
+  </ol>
+</article>
+
+<footer>
+  <span>© Matheus Marques Esteves · Brasil (UTC-3)</span>
+  <span class="mono">mmestevestw.github.io/matheus-esteves</span>
+</footer>
+
+<script>
+const I18N = {
+  en: {
+    n0:"Overview",n1:"Writing Samples",n2:"Capabilities & Stack",n3:"Experience & Credentials",n4:"Contact",toc:"On this page",
+    avail:"Available for Global Remote & Hybrid Roles (UTC-3)",
+    h1:"Senior Technical Writer & Telecommunications Engineer",
+    lead:"I translate complex OSS/BSS platforms, payment orchestration APIs, and network architectures into structured, developer-ready documentation using Docs-as-Code workflows.",
+    b1:"Read Documentation Samples",
+    sp1:"Core Domains",sp2:"Authoring Stack",sp3:"Engineering Base",sp4:"Working Languages",
+    s1:"Writing Samples",s1d:"Sanitized technical guides and reference architectures illustrating information structure, API clarity, and Docs-as-Code standards.",
+    p1t:"Payment Orchestration REST API — Integration Guide",p1d:"Quickstart covering Bearer authentication, UUID idempotency keys, multi-acquirer routing payloads, and deterministic HTTP error handling.",
+    p2t:"OSS Service Provisioning & Fault Triage Runbook",p2d:"Topic-based operational documentation refactored from legacy PDF manuals into single-source Markdown for NOC and QA teams.",
+    p3t:"Public Markdown & OpenAPI Repositories",p3d:"Inspect repository structures, modular Markdown files, and version-controlled documentation workflows on GitHub.",
+    s2:"Capabilities & Tooling",s2d:"End-to-end documentation lifecycle management alongside product, QA, and software engineering squads.",
+    c1t:"API & Developer Portals",c1d:"OpenAPI/Swagger specifications, Postman collections, JSON payload validation, authentication flows, and webhook references.",
+    c2t:"Docs-as-Code & Legacy Migration",c2d:"Converting monolithic Word and PDF specifications into modular Markdown and DITA XML topics managed through Git pull requests.",
+    c3t:"Telecom & Network Engineering",c3d:"System architecture manuals, network provisioning workflows, KPI troubleshooting guides, and Agile release notes.",
+    c4t:"Documentation Governance",c4d:"Building documentation processes from scratch, establishing style guides, terminology standards, and peer-review pipelines.",
+    s3:"Experience & Credentials",
+    x1t:"Senior & Mid-Level Technical Writer (OSS/BSS)",x1d:"Authored architecture guides, API documentation, and operational manuals for large-scale telecom Operations and Business Support Systems in Agile squads.",
+    x2t:"Technical Writer — Payment Orchestration",x2d:"Built the technical documentation function from the ground up, delivering developer integration guides, internal playbooks, and API workflows.",
+    x3t:"Telecom Engineering & Documentation Background",x3d:"Hands-on experience across carrier network operations, QA validation, and technical documentation in enterprise environments.",
+    x4t:"Education & Certifications",x4d:"B.Sc. in Telecommunications Engineering (UFF) with 1-year academic exchange in EE/CS at Idaho State University (USA); MBA in Technology Business Management (Inatel); C1 Advanced English (ECCE).",
+    s4:"Contact",ct:"Open to Senior Technical Writer, API Documentation Specialist, and Information Architecture roles.",em:"Send an Email",
+    bk:"← Back to overview"
+  },
+  pt: {
+    n0:"Visão Geral",n1:"Amostras Técnicas",n2:"Competências e Stack",n3:"Experiência e Formação",n4:"Contato",toc:"Nesta página",
+    avail:"Disponível para Vagas Remotas Globais e Híbridas (UTC-3)",
+    h1:"Senior Technical Writer & Engenheiro de Telecomunicações",
+    lead:"Tradução de plataformas OSS/BSS complexas, APIs de orquestração de pagamentos e arquiteturas de rede em documentação estruturada para desenvolvedores com fluxos Docs-as-Code.",
+    b1:"Ler Amostras de Documentação",
+    sp1:"Domínios",sp2:"Stack de Escrita",sp3:"Base Técnica",sp4:"Idiomas",
+    s1:"Amostras Técnicas",s1d:"Guias técnicos sanitizados e arquiteturas de referência demonstrando organização da informação, clareza em APIs e padrões Docs-as-Code.",
+    p1t:"Guia de Integração — API REST de Orquestração de Pagamentos",p1d:"Quickstart cobrindo autenticação Bearer, chaves de idempotência UUID, roteamento multiadquirente e tratamento de erros HTTP.",
+    p2t:"Runbook de Provisionamento e Triagem de Falhas OSS",p2d:"Documentação operacional modular refatorada de manuais PDF legados para Markdown em fonte única para times de NOC e QA.",
+    p3t:"Repositórios Públicos em Markdown e OpenAPI",p3d:"Explore estruturas de repositório, arquivos Markdown modulares e fluxos de documentação versionados no GitHub.",
+    s2:"Competências e Ferramentas",s2d:"Gestão completa do ciclo de vida da documentação junto a squads de produto, QA e engenharia de software.",
+    c1t:"APIs e Portais para Desenvolvedores",c1d:"Especificações OpenAPI/Swagger, coleções Postman, validação de payloads JSON, fluxos de autenticação e referências de webhooks.",
+    c2t:"Docs-as-Code e Migração de Legado",c2d:"Conversão de especificações monolíticas em Word e PDF para tópicos modulares em Markdown e DITA XML gerenciados via pull requests no Git.",
+    c3t:"Engenharia de Telecom e Redes",c3d:"Manuais de arquitetura de sistemas, fluxos de provisionamento de rede, guias de troubleshooting de KPIs e release notes ágeis.",
+    c4t:"Governança Documental",c4d:"Estruturação de processos de documentação do zero, criação de guias de estilo, glossários terminológicos e ciclos de revisão.",
+    s3:"Experiência e Formação",
+    x1t:"Senior & Mid-Level Technical Writer (OSS/BSS)",x1d:"Produção de guias de arquitetura, documentação de APIs e manuais operacionais para sistemas OSS/BSS de telecomunicações em squads ágeis.",
+    x2t:"Technical Writer — Orquestração de Pagamentos",x2d:"Estruturação da área de documentação técnica do zero, entregando guias de integração para desenvolvedores, playbooks internos e fluxos de API.",
+    x3t:"Base em Engenharia de Telecom e Documentação",x3d:"Experiência prática em operações de redes de operadoras, validação de QA e documentação técnica em ambientes corporativos.",
+    x4t:"Formação Acadêmica e Certificações",x4d:"Graduação em Engenharia de Telecomunicações (UFF) com intercâmbio de 1 ano em Eng. Elétrica/Computação na Idaho State University (EUA); MBA em Gestão de Negócios Tecnológicos (Inatel); Inglês Avançado C1 (ECCE).",
+    s4:"Contato",ct:"Disponível para posições de Senior Technical Writer, Especialista em Documentação de APIs e Arquitetura da Informação.",em:"Enviar E-mail",
+    bk:"← Voltar à visão geral"
+  }
+};
+
+const root = document.documentElement;
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+};
+
+function applyLang(lang) {
+  const dict = I18N[lang] || I18N.en;
+  root.lang = lang === "pt" ? "pt-BR" : "en";
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const val = dict[el.dataset.i];
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll("[data-l]").forEach(btn => {
+    btn.setAttribute("aria-pressed", btn.dataset.l === lang);
+  });
+  store.set("lang", lang);
+}
+
+document.querySelectorAll("[data-l]").forEach(btn => {
+  btn.addEventListener("click", () => applyLang(btn.dataset.l));
+});
+
+document.getElementById("th").addEventListener("click", () => {
+  const dark = root.getAttribute("data-theme") === "dark" ||
+    (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const next = dark ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  store.set("theme", next);
+});
+
+const savedTheme = store.get("theme");
+if (savedTheme === "light" || savedTheme === "dark") root.setAttribute("data-theme", savedTheme);
+applyLang(store.get("lang") || "en");
+
+function syncView() {
+  const hash = location.hash;
+  const home = document.getElementById("portal-home");
+  const s1 = document.getElementById("view-payments");
+  const s2 = document.getElementById("view-oss");
+  s1.hidden = hash !== "#sample-payments";
+  s2.hidden = hash !== "#sample-oss";
+  home.hidden = !s1.hidden || !s2.hidden;
+  if (!home.hidden && hash.length > 1) {
+    const target = document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener("hashchange", syncView);
+syncView();
+</script>
+</body>
+</html>
